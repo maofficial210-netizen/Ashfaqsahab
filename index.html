@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashfaq.com - Professional Company</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    scroll-behavior:smooth;
+}
+
+/* Header */
+header{
+    background:linear-gradient(45deg,#0d6efd,#00c6ff);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+    animation:fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Navigation */
+nav{
+    background:#222;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+}
+nav a:hover{
+    color:#0d6efd;
+}
+
+/* Slider */
+.slider{
+    width:100%;
+    height:300px;
+    overflow:hidden;
+    position:relative;
+}
+.slides{
+    display:flex;
+    width:300%;
+    animation:slide 12s infinite;
+}
+.slides img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+@keyframes slide{
+    0%{margin-left:0;}
+    33%{margin-left:-100%;}
+    66%{margin-left:-200%;}
+    100%{margin-left:0;}
+}
+
+/* Sections */
+section{
+    padding:50px 20px;
+    text-align:center;
+}
+
+/* Cards */
+.services, .team{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+.card, .team-member{
+    background:white;
+    padding:20px;
+    width:250px;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.card:hover, .team-member:hover{
+    transform:translateY(-10px);
+}
+
+/* Form */
+form{
+    max-width:400px;
+    margin:auto;
+}
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button{
+    background:#0d6efd;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#084298;
+}
+
+/* WhatsApp Button */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+    font-size:24px;
+    text-decoration:none;
+}
+
+/* Admin Panel */
+#adminPanel{
+    display:none;
+    background:#fff;
+    padding:20px;
+    max-width:400px;
+    margin:20px auto;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Ashfaq.com</h1>
+<p>Complete Professional Company Website</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#team">Team</a>
+<a href="#contact">Contact</a>
+<a href="#admin">Admin</a>
+</nav>
+
+<!-- Image Slider -->
+<div class="slider">
+<div class="slides">
+<img src="https://picsum.photos/1200/300?1">
+<img src="https://picsum.photos/1200/300?2">
+<img src="https://picsum.photos/1200/300?3">
+</div>
+</div>
+
+<section id="about">
+<h2>About Us</h2>
+<p>We provide high-quality digital solutions worldwide.</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="card"><h3>Web Design</h3><p>Modern responsive websites.</p></div>
+<div class="card"><h3>SEO</h3><p>Rank your business higher.</p></div>
+<div class="card"><h3>Marketing</h3><p>Grow your brand online.</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>Our Team</h2>
+<div class="team">
+<div class="team-member"><h3>Ashfaq</h3><p>CEO</p></div>
+<div class="team-member"><h3>Ali</h3><p>Developer</p></div>
+<div class="team-member"><h3>Sara</h3><p>Designer</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="5" placeholder="Message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<!-- Admin Login -->
+<section id="admin">
+<h2>Admin Login</h2>
+<div id="adminLogin">
+<input type="password" id="adminPass" placeholder="Enter Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="adminPanel">
+<h3>Welcome Admin</h3>
+<p>You can edit website content here.</p>
+</div>
+</section>
+
+<!-- WhatsApp Button -->
+<a class="whatsapp" href="https://wa.me/923000000000" target="_blank">💬</a>
+
+<footer>
+<p>© 2026 Ashfaq.com | All Rights Reserved</p>
+</footer>
+
+<script>
+function login(){
+    var pass=document.getElementById("adminPass").value;
+    if(pass==="12345"){
+        document.getElementById("adminPanel").style.display="block";
+        alert("Login Successful");
+    }else{
+        alert("Wrong Password");
+    }
+}
+</script>
+
+</body>
+</html>
